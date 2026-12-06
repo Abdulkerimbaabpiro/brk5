@@ -1,0 +1,17 @@
+name: BRK5
+on:
+  schedule: [{cron: "5 */6 * * *"}]
+  workflow_dispatch:
+concurrency: {group: brk5, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/setup.ps1
+        shell: pwsh
+        env:
+          MT5_LOGIN: ${{ secrets.MT5_LOGIN }}
+          MT5_PASSWORD: ${{ secrets.MT5_PASSWORD }}
+          MT5_SERVER: ${{ secrets.MT5_SERVER }}
